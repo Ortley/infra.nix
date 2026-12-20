@@ -1,7 +1,7 @@
-{ ... }:
+{ lib, ... }:
 {
   boot.loader = {
-    timeout = 15;
+    timeout = lib.mkDefault 15;
     grub = {
       enable = true;
       device = "nodev";
