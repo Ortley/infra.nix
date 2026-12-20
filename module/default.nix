@@ -4,6 +4,7 @@
     ./user
     ./nix.nix
     ./sops.nix
+    ./poweroff-countdown
   ];
 
   config.networking.hostName = hostname;

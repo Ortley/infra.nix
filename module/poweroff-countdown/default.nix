@@ -8,7 +8,7 @@ let
       notifySend = "${pkgs.libnotify}/bin/notify-send";
     };
 in {
-  options.my.poweroff-countdown = {
+  options.services.my.poweroff-countdown = {
     enable = lib.mkEnableOption "poweroff-countdown";
 
     inputDevice = lib.mkOption {

@@ -24,7 +24,7 @@
 
     system = "x86_64-linux";
     hosts = [ 
-      "mipha" "daruk"# "revali" "urbosa" 
+      "mipha" "daruk" "revali" #"urbosa" 
       "browntown" #"folkistan"  
     ];
 
