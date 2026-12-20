@@ -2,10 +2,10 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -28,10 +28,19 @@
       "browntown" #"folkistan"  
     ];
 
+    enabledUserModules = hostname: 
+    let 
+      vars = import ./host/${hostname}/vars.nix; 
+    in
+      lib.mapAttrsToList ( name: _: ./user + "/${name}") (
+        lib.filterAttrs ( name: _: builtins.elem name vars.enabledUsers ) 
+        userModules
+      );
+
     userModules = 
-      lib.mapAttrsToList (name: _: ./user + "/${name}")
+      #lib.mapAttrsToList (name: _: ./user + "/${name}")
         (lib.filterAttrs
-          (name: type: type == "regular" && lib.hasSuffix ".nix" name)
+          (name: type: type == "directory" )
           (builtins.readDir ./user));
 
     mkHost = hostname: lib.nixosSystem {
@@ -51,10 +60,10 @@
             backupFileExtension = "bak";
           };
         }
-      ] ++ userModules;
+      ] ++ enabledUserModules hostname;
     };
   in
   {
-    nixosConfigurations = inputs.nixpkgs.lib.genAttrs hosts mkHost;
+    nixosConfigurations = lib.genAttrs hosts mkHost;
   };
 }
