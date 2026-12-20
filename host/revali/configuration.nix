@@ -2,6 +2,7 @@
 {
   imports = [
     ../../module/boot/minegrub.nix
+    ../../module/networking/doh.nix
     ./cros-keyboard.nix
   ];
 
