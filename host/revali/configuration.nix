@@ -3,6 +3,7 @@
   imports = [
     ../../module/boot/minegrub.nix
     ../../module/networking/doh.nix
+    ../../module/networking/profile/spg.nix
     ./cros-keyboard.nix
   ];
 
