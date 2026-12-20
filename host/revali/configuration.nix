@@ -2,6 +2,7 @@
 {
   imports = [
     ../../module/boot/minegrub.nix
+    ./cros-keyboard.nix
   ];
 
   services.my.poweroff-countdown = {
