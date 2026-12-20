@@ -1,0 +1,3 @@
+{
+  enabledUsers = [ "bossman" ];
+}
