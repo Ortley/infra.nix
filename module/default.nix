@@ -1,4 +1,4 @@
-{ hostname, ... }:
+{ hostname, lib, ... }:
 {
   imports = [
     ./user
@@ -7,5 +7,5 @@
   ];
 
   config.networking.hostName = hostname;
-  config.system.stateVersion = "26.05";
+  config.system.stateVersion = lib.mkDefault "26.05";
 }
