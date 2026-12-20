@@ -32,10 +32,12 @@
     let 
       vars = import ./host/${hostname}/vars.nix; 
     in
-      lib.mapAttrsToList ( name: _: ./user + "/${name}") (
+      lib.mapAttrsToList ( name: _: ./user + "/${name}/enabled.nix") (
         lib.filterAttrs ( name: _: builtins.elem name vars.enabledUsers ) 
         userModules
       );
+
+    minimalUserModules = lib.mapAttrsToList ( name: _: ./user + "/${name}" ) userModules;
 
     userModules = 
       #lib.mapAttrsToList (name: _: ./user + "/${name}")
@@ -43,9 +45,12 @@
           (name: type: type == "directory" )
           (builtins.readDir ./user));
 
-    mkHost = hostname: lib.nixosSystem {
+    mkHost = hostname: 
+    let 
+      vars = import ./host/${hostname}/vars.nix;
+    in lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit hostname inputs; };
+      specialArgs = { inherit hostname inputs vars; };
       modules = [
         ./module/default.nix
         ./host/${hostname}/configuration.nix
@@ -60,7 +65,8 @@
             backupFileExtension = "bak";
           };
         }
-      ] ++ enabledUserModules hostname;
+      ] ++ enabledUserModules hostname
+        ++ minimalUserModules;
     };
   in
   {

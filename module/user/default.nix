@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   uids = import ./uids.nix;
   gids = import ./gids.nix;
@@ -10,7 +10,8 @@ in {
 
   users.users = lib.mapAttrs (_name: uid: {
     inherit uid;
-    enable = lib.mkDefault false;
+    isSystemUser = lib.mkOverride 1100 true; # lower priority than native
+    #shell = lib.mkDefault "${pkgs.shadow}/bin/nologin";
   }) uids;
 
   # All defined normal users that are missing from uids.nix
