@@ -97,6 +97,17 @@
       recursive = true;
     };
 
+    programs.obsidian = {
+      enable = true;
+      vaults.notes.target = "Documents/Obsidian";
+      package = null;
+    };
+    programs.git = {
+      enable = true;
+      lfs.enable = true;
+      package = null;
+    };
+
 
     wayland.windowManager.hyprland = {
       enable = true;

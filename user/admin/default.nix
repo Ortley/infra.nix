@@ -7,7 +7,7 @@
     hashedPasswordFile = config.sops.secrets."password/admin".path;
 
     group = "users";
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "sshaccess" ];
 
     openssh.authorizedKeys.keys = config.sops.secrets."globalKeys";
   };

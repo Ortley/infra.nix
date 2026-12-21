@@ -7,6 +7,6 @@
     hashedPasswordFile = config.sops.secrets."password/ortley".path;
 
     group = "users";
-    extraGroups = [ "networkmanager" ];
+    extraGroups = [ "wheel" "networkmanager" ];
   };
 }
