@@ -1,3 +1,4 @@
 {
   enabledUsers = [ ];
+  isHeadless = true;
 }

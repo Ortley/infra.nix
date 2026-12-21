@@ -1,3 +1,4 @@
 {
   enabledUsers = [ "ortley" ];
+  isHeadless = false;
 }
